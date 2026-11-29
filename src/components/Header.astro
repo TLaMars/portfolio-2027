@@ -15,9 +15,7 @@ const { current } = Astro.props;
     <span>Frontend developer</span>
   </a>
 
-  <Button class="menu-toggle" popovertarget="menu">Menu</Button>
-
-  <nav id="menu" class="nav" popover aria-label="Main">
+  <nav class="nav" aria-label="Main">
     {
       nav.map((item) => (
         <a class:list={["nav-item", { current: item.id === current }]} href={item.href}>
@@ -29,14 +27,6 @@ const { current } = Astro.props;
   </nav>
 </header>
 
-<script>
-  // Close the phone menu after jumping to a section.
-  const menu = document.getElementById("menu")!;
-  menu.addEventListener("click", (event) => {
-    if ((event.target as Element).closest("a") && menu.matches(":popover-open")) menu.hidePopover();
-  });
-</script>
-
 <style lang="scss">
   @use "../styles/utils" as *;
 
@@ -45,6 +35,7 @@ const { current } = Astro.props;
     justify-content: space-between;
     align-items: center;
     gap: 1.2rem;
+    min-height: 9.6rem;
     padding-block: 2.2rem;
   }
 
@@ -67,6 +58,11 @@ const { current } = Astro.props;
     display: flex;
     align-items: center;
     gap: 0.4rem;
+
+    // No room for the nav on phones; the page is one scroll and the hero links to work and contact.
+    @include phone-only {
+      display: none;
+    }
   }
 
   .nav-item {
@@ -83,49 +79,6 @@ const { current } = Astro.props;
 
     &.current {
       color: var(--accent);
-    }
-  }
-
-  @include tablet-and-larger {
-    .header :global(.menu-toggle) {
-      display: none;
-    }
-
-    // Undo the popover UA styles: on larger screens the nav is always inline.
-    .nav[popover] {
-      position: static;
-      inset: auto;
-      margin: 0;
-      padding: 0;
-      border: 0;
-      background: none;
-      color: inherit;
-      overflow: visible;
-    }
-  }
-
-  @include phone-only {
-    .nav:popover-open {
-      position: fixed;
-      inset: 9.6rem var(--gutter) auto;
-      width: auto;
-      flex-direction: column;
-      align-items: stretch;
-      margin: 0;
-      padding: 1.2rem;
-      border: 1px solid var(--border);
-      border-radius: 2.4rem;
-      background-color: var(--background-dark);
-      color: var(--foreground);
-
-      .nav-item {
-        padding: 1.4rem 1.6rem;
-      }
-
-      :global(.button) {
-        justify-content: center;
-        margin-top: 0.8rem;
-      }
     }
   }
 </style>
