@@ -1,4 +1,6 @@
 :root {
+  // The site is dark-only: tell the browser, so scrollbars and other browser-drawn UI match.
+  color-scheme: dark;
 
   // Theme
   --foreground: #e6f4ef;
