@@ -1,12 +1,17 @@
 ---
 import { Font } from "astro:assets";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import type { NavId } from "../data/site";
 import "../styles/global.scss";
 
 interface Props {
   title?: string;
+  /** Highlighted nav item. */
+  current?: NavId;
 }
 
-const { title = "Portfolio" } = Astro.props;
+const { title = "Portfolio", current } = Astro.props;
 ---
 
 <html lang="en">
@@ -22,6 +27,10 @@ const { title = "Portfolio" } = Astro.props;
     <Font cssVariable="--font-mono" />
   </head>
   <body>
-    <slot />
+    <Header current={current} />
+    <main>
+      <slot />
+    </main>
+    <Footer />
   </body>
 </html>

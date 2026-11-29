@@ -1,0 +1,63 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"a"> & HTMLAttributes<"button"> & {
+  variant?: "primary" | "secondary";
+  arrow?: boolean;
+};
+
+const { variant = "secondary", arrow = false, class: className, ...rest } = Astro.props;
+const Tag = rest.href ? "a" : "button";
+---
+
+<Tag class:list={["button", variant, className]} {...rest}>
+  <slot />
+  {
+    arrow && (
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path
+          d="M1 8H15M9.167 15L15 8L9.167 1"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    )
+  }
+</Tag>
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    height: 5.2rem;
+    padding: 0 2.8rem;
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    background: none;
+    font: var(--text-button);
+    color: var(--foreground);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s;
+
+    &:hover {
+      border-color: var(--foreground-secondary);
+      background-color: var(--background-light);
+    }
+  }
+
+  .primary {
+    border-color: var(--accent);
+    background-color: var(--accent);
+    color: var(--background-dark);
+
+    &:hover {
+      border-color: var(--foreground);
+      background-color: var(--foreground);
+    }
+  }
+</style>
