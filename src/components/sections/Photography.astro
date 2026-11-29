@@ -1,12 +1,14 @@
 ---
 import PhotoGrid from "../PhotoGrid.astro";
+import ArrowUpRight from "../../assets/icons/arrow-up-right.svg";
 import { photos } from "../../data/photos";
+import { links } from "../../data/site";
 ---
 
 <section id="photography" class="photography section">
   <div class="heading">
     <h2>Photography</h2>
-    <p>Field notes from between releases.</p>
+    <a href={links.unsplash}>More on Unsplash <ArrowUpRight aria-hidden="true" /></a>
   </div>
   <PhotoGrid photos={photos} />
 </section>
@@ -28,9 +30,18 @@ import { photos } from "../../data/photos";
     align-items: flex-end;
     gap: 1.6rem;
 
-    p {
-      font: 400 1.8rem/1.3 var(--font-body);
-      color: var(--foreground-secondary);
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      font: var(--text-nav);
+      color: var(--accent);
+      text-decoration: none;
+      text-underline-offset: 0.3em;
+
+      &:hover {
+        text-decoration: underline;
+      }
     }
   }
 </style>
