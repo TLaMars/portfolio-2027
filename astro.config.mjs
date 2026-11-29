@@ -5,6 +5,13 @@ import { defineConfig, fontProviders } from 'astro/config';
 export default defineConfig({
   // Used for absolute URLs (link-preview image, canonical).
   site: 'https://lamars.io',
+  // Pages from the previous lamars.io, so old links and search results keep working.
+  redirects: {
+    '/about': '/#about',
+    '/photography': '/#photography',
+    '/work/vfz-app': '/#work',
+    '/work/fm-group': '/#work',
+  },
   fonts: [
     {
       provider: fontProviders.google(),
