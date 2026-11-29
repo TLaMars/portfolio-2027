@@ -1,0 +1,22 @@
+---
+import WorkGroup from "../WorkGroup.astro";
+import { projectGroups } from "../../data/projects";
+---
+
+<section id="work" class="work section">
+  <h2>Selected work</h2>
+  {projectGroups.map((group) => <WorkGroup {...group} />)}
+</section>
+
+<style lang="scss">
+  @use "../../styles/utils" as *;
+
+  .work {
+    padding-block: fluid(64, 112);
+    background-color: var(--background-dark);
+
+    h2 {
+      margin-bottom: 4rem;
+    }
+  }
+</style>

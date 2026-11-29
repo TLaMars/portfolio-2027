@@ -1,0 +1,34 @@
+---
+import Button from "../Button.astro";
+import { links } from "../../data/site";
+---
+
+<section id="contact" class="contact section">
+  <h2>Let's build something<span class="accent">.</span></h2>
+  <p>I am currently open for a new role. Fullstack / React Native / Web</p>
+  <div class="button-row">
+    <Button variant="primary" href={links.email}>Email me</Button>
+    <Button href={links.linkedin}>LinkedIn</Button>
+    <Button href={links.github}>GitHub</Button>
+  </div>
+</section>
+
+<style lang="scss">
+  @use "../../styles/utils" as *;
+
+  .contact {
+    display: flex;
+    flex-direction: column;
+    gap: 2.8rem;
+    padding-block: fluid(96, 168) fluid(96, 160);
+
+    h2 {
+      font: var(--text-cta);
+    }
+
+    p {
+      font: 400 2rem/1.3 var(--font-body);
+      color: var(--foreground-secondary);
+    }
+  }
+</style>
