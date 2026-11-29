@@ -26,7 +26,7 @@ export const projectGroups: ProjectGroup[] = [
         name: "VFZ App",
         sprite: "vfz",
         description:
-          "Platform work on the Vodafone & Ziggo app, used by over a million customers: automated releases, a healthy codebase and the Ziggo rebrand.",
+          "On the platform team of the Vodafone & Ziggo app, used by over a million customers. I automated the release pipeline, lead the team's frontend developers and migrated from RN CLI to Expo.",
         stack: "React Native / TypeScript",
         years: "2022 - now",
       },
@@ -34,7 +34,7 @@ export const projectGroups: ProjectGroup[] = [
         name: "HyView",
         sprite: "hyv",
         description:
-          "A white-label streaming platform built with React Native, Expo and TypeScript, for the web, iOS, Android, Apple TV and Android TV.",
+          "One codebase for a white-label streaming platform that runs on web, iOS, Android, Apple TV and Android TV. I worked on accessibility and the monorepo setup.",
         stack: "React Native / Expo / TypeScript",
         years: "2026",
       },
@@ -42,7 +42,7 @@ export const projectGroups: ProjectGroup[] = [
         name: "FM Group",
         sprite: "fmg",
         description:
-          "White-label web and mobile apps for the flower industry, built on one shared React Native component library.",
+          "Frontend developer on five products for a group of flower-industry brands: white-label web and mobile apps, a merchandise app, a marketing site and the component library they share.",
         stack: "React Native / React",
         years: "2024 - 2026",
       },
@@ -57,7 +57,7 @@ export const projectGroups: ProjectGroup[] = [
         name: "GitBar",
         sprite: "gtb",
         description:
-          "A macOS menu-bar app for the pull requests waiting on you, so reviews never stall.",
+          "My macOS menu-bar app that sorts your pull requests by why they need you: needs work, ready to merge or blocked on you.",
         stack: "macOS / React Native / Swift",
         years: "2024 - 2026",
       },
@@ -65,7 +65,7 @@ export const projectGroups: ProjectGroup[] = [
         name: "Wandrd",
         sprite: "wnd",
         description:
-          "Track every country you have visited on an interactive 3D globe.",
+          "A living 3D globe of every country you've been to. Cross a border and Wandrd adds it by itself, with no sign-up. Free on iOS.",
         stack: "iOS",
         years: "2026",
       },
