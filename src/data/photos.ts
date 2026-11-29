@@ -1,12 +1,21 @@
+import type { ImageMetadata } from "astro";
+import fuji from "../assets/photos/fuji.webp";
+import tokyo from "../assets/photos/tokyo.webp";
+import kyoto from "../assets/photos/kyoto.webp";
+
 export interface Photo {
-  src: string;
+  src: ImageMetadata;
   caption: string;
   alt: string;
 }
 
-// ponytail: plain files in /public; switch to astro:assets <Image> if the originals get heavy.
+// Sources are 1600px WebP; <Image> in PhotoGrid serves smaller sizes per screen.
 export const photos: Photo[] = [
-  { src: "/photos/fuji.jpg", caption: "Mt. Fuji", alt: "Mount Fuji above a forested shoreline and a lake with a small boat" },
-  { src: "/photos/tokyo.jpg", caption: "Tokyo", alt: "A crowded Tokyo alley at night, lit by red paper lanterns" },
-  { src: "/photos/kyoto.jpg", caption: "Kyoto", alt: "A path through rows of vermilion torii gates in Kyoto" },
+  {
+    src: fuji,
+    caption: "Mt. Fuji",
+    alt: "Mount Fuji wrapped in clouds above a forested shoreline, with a small boat on the lake",
+  },
+  { src: tokyo, caption: "Tokyo", alt: "Tokyo Tower rising between the curved roofs of a temple" },
+  { src: kyoto, caption: "Kyoto", alt: "Sunlight on rows of vermilion torii gates inscribed with black characters" },
 ];

@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import type { Photo } from "../data/photos";
 
 interface Props {
@@ -7,13 +8,26 @@ interface Props {
 }
 
 const { photos } = Astro.props;
+
+// Rendered widths: full width on phones; 808px / 404px columns on the desktop frame.
+const sizes = {
+  featured: "(max-width: 749px) 100vw, (max-width: 1440px) 60vw, 808px",
+  small: "(max-width: 749px) 100vw, (max-width: 1440px) 30vw, 404px",
+};
 ---
 
 <div class="photos">
   {
-    photos.map((photo) => (
+    photos.map((photo, i) => (
       <figure>
-        <img src={photo.src} alt={photo.alt} loading="lazy" />
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          widths={[400, 800, 1200, 1600]}
+          sizes={i === 0 ? sizes.featured : sizes.small}
+          format="webp"
+          quality={80}
+        />
         <figcaption>{photo.caption}</figcaption>
       </figure>
     ))
@@ -37,6 +51,7 @@ const { photos } = Astro.props;
 
   img {
     width: 100%;
+    height: auto; /* override the height attribute <Image> sets */
     aspect-ratio: 404 / 254;
     object-fit: cover;
     background-color: var(--background-light);
