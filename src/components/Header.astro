@@ -1,32 +1,13 @@
 ---
 import Button from "./Button.astro";
-import { nav, type NavId } from "../data/site";
-
-interface Props {
-  current?: NavId;
-}
-
-const { current } = Astro.props;
 ---
 
 <header class="header section">
   <a class="brand" href="/">Thomas Lamars</a>
-
-  <nav class="nav" aria-label="Main">
-    {
-      nav.map((item) => (
-        <a class:list={["nav-item", { current: item.id === current }]} href={item.href}>
-          {item.label}
-        </a>
-      ))
-    }
-    <Button variant="primary" href="/#contact">Contact</Button>
-  </nav>
+  <Button variant="primary" href="/#contact">Contact</Button>
 </header>
 
-<style lang="scss">
-  @use "../styles/utils" as *;
-
+<style>
   .header {
     display: flex;
     justify-content: space-between;
@@ -39,33 +20,5 @@ const { current } = Astro.props;
   .brand {
     font: 600 1.6rem/1.3 var(--font-body);
     text-decoration: none;
-  }
-
-  .nav {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-
-    // No room for the nav on phones; the page is one scroll and the hero links to work and contact.
-    @include phone-only {
-      display: none;
-    }
-  }
-
-  .nav-item {
-    padding: 1rem 1.6rem;
-    border-radius: 999px;
-    font: var(--text-nav);
-    text-decoration: none;
-    transition: background-color 0.15s;
-
-    &:hover,
-    &.current {
-      background-color: var(--background-light);
-    }
-
-    &.current {
-      color: var(--accent);
-    }
   }
 </style>
