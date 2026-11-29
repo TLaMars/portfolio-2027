@@ -27,7 +27,7 @@ export const projectGroups: ProjectGroup[] = [
         sprite: "vfz",
         description:
           "On the platform team of the Vodafone & Ziggo app, used by over a million customers. I automated the release pipeline, lead the team's frontend developers and migrated from React Native CLI to Expo.",
-        stack: "React Native / TypeScript",
+        stack: "React Native / Expo / NestJS / TypeScript",
         years: "2022 - now",
       },
       {
@@ -68,7 +68,7 @@ export const projectGroups: ProjectGroup[] = [
         sprite: "wnd",
         description:
           "A living 3D globe of every country you've been to. Cross a border and Wandrd adds it by itself, with no sign-up. Free on iOS.",
-        stack: "React Native / Expo / Swift",
+        stack: "React Native / Expo / Supabase",
         years: "2026",
       },
       {
@@ -86,5 +86,8 @@ export const projectGroups: ProjectGroup[] = [
 
 /** Drops hidden projects, and groups left without any. */
 export const visibleProjectGroups: ProjectGroup[] = projectGroups
-  .map((group) => ({ ...group, projects: group.projects.filter((project) => !project.hidden) }))
+  .map((group) => ({
+    ...group,
+    projects: group.projects.filter((project) => !project.hidden),
+  }))
   .filter((group) => group.projects.length > 0);
