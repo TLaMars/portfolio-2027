@@ -68,7 +68,7 @@ export const projectGroups: ProjectGroup[] = [
         sprite: "wnd",
         description:
           "A living 3D globe of every country you've been to. Cross a border and Wandrd adds it by itself, with no sign-up. Free on iOS.",
-        stack: "iOS",
+        stack: "React Native / Expo / Swift",
         years: "2026",
       },
       {
