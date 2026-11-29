@@ -21,14 +21,14 @@ export interface ProjectGroup {
 export const projectGroups: ProjectGroup[] = [
   {
     title: "Inbound",
-    note: "Client work, at Triple / Hypersolid",
+    note: "Client work at Hypersolid",
     direction: "inbound",
     projects: [
       {
         name: "VFZ App",
         sprite: "vfz",
         description:
-          "On the platform team of the Vodafone & Ziggo app, used by over a million customers. I automated the release pipeline, lead the team's frontend developers and migrated from RN CLI to Expo.",
+          "On the platform team of the Vodafone & Ziggo app, used by over a million customers. I automated the release pipeline, lead the team's frontend developers and migrated from React Native CLI to Expo.",
         stack: "React Native / TypeScript",
         years: "2022 - now",
       },
