@@ -1,3 +1,5 @@
+@use "sass:math";
+
 // Breakpoints
 
 @mixin phone-only {
@@ -24,4 +26,12 @@
   @media (min-width: 1170px) {
     @content;
   }
+}
+
+// Fluid value scaling linearly from the phone frame (390px) to the desktop frame (1440px).
+// Takes px, returns rem (1rem = 10px). Usage: padding-top: fluid(48, 112);
+@function fluid($min, $max) {
+  $slope: math.div($max - $min, 1440 - 390);
+  $base: $min - $slope * 390;
+  @return clamp(#{$min * 0.1}rem, #{math.div(math.round($base * 100), 1000)}rem + #{math.div(math.round($slope * 10000), 100)}vw, #{$max * 0.1}rem);
 }

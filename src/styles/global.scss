@@ -1,7 +1,12 @@
 @use "colors" as *;
+@use "utils" as *;
 
 :root {
   font-size: 62.5%;
+
+  // Page gutter: 20px (phone) → 104px (desktop); content caps at 1232px like the desktop frame.
+  --gutter: #{fluid(20, 104)};
+  --page-x: max(var(--gutter), (100% - 123.2rem) / 2);
 
   // --font-heading, --font-body, --font-mono come from astro.config.mjs (Fonts API)
 
@@ -23,7 +28,41 @@
   --letter-spacing-fact: 0.1rem;
 }
 
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body, h1, h2, h3, p, ul, figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
+  -webkit-font-smoothing: antialiased;
   font: var(--text-body);
   color: var(--foreground);
   background-color: var(--background);
@@ -47,4 +86,21 @@ h2 {
 
 h3 {
   font: var(--text-project-name);
+}
+// Shared utilities
+
+// Horizontal page padding for full-bleed blocks (sections, header, footer).
+.section {
+  padding-inline: var(--page-x);
+}
+
+// The mint full stop after display headings.
+.accent {
+  color: var(--accent);
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
 }
