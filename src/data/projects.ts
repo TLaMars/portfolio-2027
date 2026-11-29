@@ -5,6 +5,8 @@ export interface Project {
   description: string;
   stack: string;
   years: string;
+  /** Product website; the row links to it. */
+  url?: string;
   /** Leave the project out of the overview without deleting its data. */
   hidden?: boolean;
 }
@@ -55,6 +57,7 @@ export const projectGroups: ProjectGroup[] = [
     projects: [
       {
         name: "GitBar",
+        url: "https://gitbar.app",
         sprite: "gtb",
         description:
           "My macOS menu-bar app that sorts your pull requests by why they need you: needs work, ready to merge or blocked on you.",
@@ -63,6 +66,7 @@ export const projectGroups: ProjectGroup[] = [
       },
       {
         name: "Wandrd",
+        url: "https://wandrd.app",
         sprite: "wnd",
         description:
           "A living 3D globe of every country you've been to. Cross a border and Wandrd adds it by itself, with no sign-up. Free on iOS.",

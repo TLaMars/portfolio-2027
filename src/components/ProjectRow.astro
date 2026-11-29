@@ -1,15 +1,27 @@
 ---
 import type { Project } from "../data/projects";
+import ArrowUpRight from "../assets/icons/arrow-up-right.svg";
 
 type Props = Project;
 
-const { name, sprite, description, stack, years } = Astro.props;
+const { name, sprite, description, stack, years, url } = Astro.props;
 ---
 
-<li class="row">
+<li class:list={["row", { linked: url }]}>
   <img class="sprite" src={`/sprites/${sprite}.svg`} width="176" height="120" alt="" loading="lazy" />
   <div class="text">
-    <h3>{name}</h3>
+    <h3>
+      {
+        url ? (
+          <a href={url}>
+            {name}
+            <ArrowUpRight aria-hidden="true" />
+          </a>
+        ) : (
+          name
+        )
+      }
+    </h3>
     <p>{description}</p>
   </div>
   <p class="meta">
@@ -43,6 +55,43 @@ const { name, sprite, description, stack, years } = Astro.props;
       .sprite {
         width: 9.7rem;
         height: auto;
+      }
+    }
+  }
+
+  // Linked rows: the name is the link, and its ::after stretches over the whole row
+  // so the row is clickable while screen readers only announce the project name.
+  .linked {
+    position: relative;
+
+    h3 a {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+      transition: color 0.15s;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+      }
+
+      :global(svg) {
+        width: 0.6em;
+        height: auto;
+        color: var(--accent);
+        transition: transform 0.15s;
+      }
+    }
+
+    &:hover h3 a {
+      color: var(--accent);
+
+      @media (prefers-reduced-motion: no-preference) {
+        :global(svg) {
+          transform: translate(0.2rem, -0.2rem);
+        }
       }
     }
   }
