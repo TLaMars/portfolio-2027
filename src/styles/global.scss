@@ -12,9 +12,11 @@
 
   // Typography (Figma homepage frames, 1rem = 10px). Usage: font: var(--text-body);
   // Fluid sizes scale linearly from the phone frame (390px) to the desktop frame (1440px).
-  --text-hero: 900 clamp(6.4rem, 0.234rem + 15.81vw, 23rem)/0.84 var(--font-heading); // 64 → 230px
-  --text-cta: 900 clamp(4.4rem, 0.091rem + 11.048vw, 16rem)/0.86 var(--font-heading); // 44 → 160px
-  --text-section: 900 clamp(4rem, 2.217rem + 4.571vw, 8.8rem)/0.88 var(--font-heading); // 40 → 88px
+  // Below 390px the min(…, Nvw) keeps shrinking them with the screen, so the longest word
+  // (LAMARS. / SOMETHING. / PHOTOGRAPHY.) never overflows a narrow phone.
+  --text-hero: 900 clamp(4rem, min(0.234rem + 15.81vw, 16.4vw), 23rem)/0.84 var(--font-heading); // 64 → 230px
+  --text-cta: 900 clamp(3rem, min(0.091rem + 11.048vw, 11.2vw), 16rem)/0.86 var(--font-heading); // 44 → 160px
+  --text-section: 900 clamp(2.8rem, min(2.217rem + 4.571vw, 10vw), 8.8rem)/0.88 var(--font-heading); // 40 → 88px
   --text-project-name: 800 2.8rem/1.05 var(--font-heading);
   --text-intro: 400 2rem/1.65 var(--font-body);
   --text-body: 400 1.8rem/1.65 var(--font-body);
