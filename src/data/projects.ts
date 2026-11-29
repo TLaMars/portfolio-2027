@@ -71,6 +71,7 @@ export const projectGroups: ProjectGroup[] = [
       },
       {
         name: "Brulo",
+        hidden: true,
         sprite: "brl",
         description:
           "An app for saving the recipes you want to cook, so they are all in one place.",
