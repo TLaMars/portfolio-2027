@@ -1,27 +1,49 @@
 ---
-import type { HTMLAttributes } from "astro/types";
-import ArrowRight from "../assets/icons/arrow-right.svg";
+import type { HTMLAttributes, SvgComponent } from "astro/types";
 
 type Props = HTMLAttributes<"a"> & {
   variant?: "primary" | "secondary";
-  arrow?: boolean;
+  /** An SVG imported from src/assets/icons. Without slot text the button becomes a round icon button. */
+  icon?: SvgComponent;
+  iconPosition?: "start" | "end";
 };
 
-const { variant = "secondary", arrow = false, class: className, ...rest } = Astro.props;
+const { variant = "secondary", icon: Icon, iconPosition = "end", class: className, ...rest } = Astro.props;
+
+const iconOnly = Icon && !Astro.slots.has("default");
+if (iconOnly && !rest["aria-label"]) {
+  throw new Error("Button: an icon-only button needs an aria-label.");
+}
 ---
 
-<a class:list={["button", variant, className]} {...rest}>
+<a
+  class:list={[
+    "button",
+    variant,
+    { "icon-only": iconOnly, [`icon-${iconPosition}`]: Icon && !iconOnly },
+    className,
+  ]}
+  {...rest}
+>
+  {Icon && iconPosition === "start" && <Icon aria-hidden="true" />}
   <slot />
-  {arrow && <ArrowRight aria-hidden="true" />}
+  {Icon && iconPosition === "end" && <Icon aria-hidden="true" />}
 </a>
 
 <style>
   .button {
+    /* Text side keeps the full padding. The icon side gets less: text has built-in side
+       bearings and the icon's ink runs to its edge, so equal padding looks lopsided. */
+    --padding-text: 2.8rem;
+    --padding-icon: 2rem;
+    --size: 5.2rem;
+
     display: inline-flex;
+    justify-content: center;
     align-items: center;
     gap: 1rem;
-    height: 5.2rem;
-    padding: 0 2.8rem;
+    height: var(--size);
+    padding-inline: var(--padding-text);
     border: 1.5px solid var(--border);
     border-radius: 999px;
     font: var(--text-button);
@@ -34,6 +56,23 @@ const { variant = "secondary", arrow = false, class: className, ...rest } = Astr
       border-color: var(--foreground-secondary);
       background-color: var(--background-light);
     }
+  }
+
+  .button :global(svg) {
+    flex-shrink: 0;
+  }
+
+  .icon-start {
+    padding-inline-start: var(--padding-icon);
+  }
+
+  .icon-end {
+    padding-inline-end: var(--padding-icon);
+  }
+
+  .icon-only {
+    width: var(--size);
+    padding: 0;
   }
 
   .primary {

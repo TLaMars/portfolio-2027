@@ -1,5 +1,6 @@
 ---
 import Button from "../Button.astro";
+import ArrowRight from "../../assets/icons/arrow-right.svg";
 import { links } from "../../data/site";
 ---
 
@@ -8,7 +9,7 @@ import { links } from "../../data/site";
   <div class="facts">
     <p class="line"><span>Fullstack developer</span> in Alkmaar, NL at Hypersolid</p>
     <div class="button-row">
-      <Button variant="primary" href="#work" arrow>View my work</Button>
+      <Button variant="primary" href="#work" icon={ArrowRight}>View my work</Button>
       <Button href={links.email}>Email me</Button>
     </div>
   </div>
