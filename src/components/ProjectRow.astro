@@ -1,0 +1,77 @@
+---
+import type { Project } from "../data/projects";
+
+type Props = Project;
+
+const { name, sprite, description, stack, years } = Astro.props;
+---
+
+<li class="row">
+  <img class="sprite" src={`/sprites/${sprite}.png`} width="176" height="120" alt="" loading="lazy" />
+  <div class="text">
+    <h3>{name}</h3>
+    <p>{description}</p>
+  </div>
+  <p class="meta">
+    <span class="stack">{stack}</span>
+    <span>{years}</span>
+  </p>
+</li>
+
+<style lang="scss">
+  @use "../styles/utils" as *;
+
+  .row {
+    display: grid;
+    grid-template-columns: 17.6rem 1fr 26rem;
+    align-items: center;
+    gap: 1.2rem 2.4rem;
+    padding-block: 2.4rem;
+    border-bottom: 1px solid var(--border);
+
+    @include tablet-only {
+      grid-template-columns: 17.6rem 1fr;
+
+      .meta {
+        grid-column: 2;
+      }
+    }
+
+    @include phone-only {
+      grid-template-columns: 1fr;
+
+      .sprite {
+        width: 9.7rem;
+        height: auto;
+      }
+    }
+  }
+
+  .sprite {
+    image-rendering: pixelated;
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+
+    p {
+      font: 400 1.6rem/1.6 var(--font-body);
+      color: var(--foreground-secondary);
+    }
+  }
+
+  .meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    font: var(--text-fact);
+    letter-spacing: var(--letter-spacing-fact);
+    color: var(--foreground-secondary);
+  }
+
+  .stack {
+    color: var(--accent-amber);
+  }
+</style>

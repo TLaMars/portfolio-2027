@@ -1,0 +1,52 @@
+---
+import ProjectRow from "./ProjectRow.astro";
+import type { ProjectGroup } from "../data/projects";
+
+type Props = ProjectGroup;
+
+const { title, note, direction, projects } = Astro.props;
+
+const arrows = {
+  inbound: "M3.375 3.375L14.625 14.625M5.625 14.625H14.625V5.625",
+  outbound: "M3.375 14.625L14.625 3.375M14.625 12.375V3.375H5.625",
+};
+---
+
+<div class="group">
+  <p class="label">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+      <path d={arrows[direction]} stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <strong>{title}</strong>
+    <span>{note}</span>
+  </p>
+  <ul>
+    {projects.map((project) => <ProjectRow {...project} />)}
+  </ul>
+</div>
+
+<style>
+  .group + .group {
+    margin-top: 5.6rem;
+  }
+
+  .label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1.4rem;
+    border-bottom: 1px solid var(--border);
+    font: 400 1.5rem/1.3 var(--font-body);
+    color: var(--foreground-secondary);
+
+    svg {
+      color: var(--accent);
+    }
+
+    strong {
+      font: var(--text-nav);
+      color: var(--foreground);
+    }
+  }
+</style>

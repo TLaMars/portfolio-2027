@@ -1,0 +1,53 @@
+---
+interface Props {
+  facts: { label: string; value: string }[];
+}
+
+const { facts } = Astro.props;
+---
+
+<dl class="facts">
+  {
+    facts.map((fact) => (
+      <div>
+        <dt>{fact.label}</dt>
+        <dd>{fact.value}</dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style lang="scss">
+  @use "../styles/utils" as *;
+
+  .facts {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 2rem;
+    margin: 0;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+
+    @include phone-only {
+      grid-auto-flow: row;
+    }
+
+    div {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    dt {
+      font: var(--text-fact);
+      letter-spacing: var(--letter-spacing-fact);
+      color: var(--accent-amber);
+    }
+
+    dd {
+      margin: 0;
+      font: 400 1.8rem/1.3 var(--font-body);
+    }
+  }
+</style>
