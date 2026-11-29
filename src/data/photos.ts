@@ -9,7 +9,6 @@ export interface Photo {
   alt: string;
 }
 
-// Sources are 1600px WebP; <Image> in PhotoGrid serves smaller sizes per screen.
 export const photos: Photo[] = [
   {
     src: fuji,

@@ -5,9 +5,7 @@ export interface Project {
   description: string;
   stack: string;
   years: string;
-  /** Product website; the row links to it. */
   url?: string;
-  /** Leave the project out of the overview without deleting its data. */
   hidden?: boolean;
 }
 
@@ -86,7 +84,7 @@ export const projectGroups: ProjectGroup[] = [
   },
 ];
 
-/** Groups with hidden projects removed; groups left without projects are dropped. */
+/** Drops hidden projects, and groups left without any. */
 export const visibleProjectGroups: ProjectGroup[] = projectGroups
   .map((group) => ({ ...group, projects: group.projects.filter((project) => !project.hidden) }))
   .filter((group) => group.projects.length > 0);

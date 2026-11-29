@@ -6,7 +6,6 @@ import "../styles/global.scss";
 
 interface Props {
   title?: string;
-  /** Shown by search engines and link previews. */
   description?: string;
 }
 
@@ -29,7 +28,6 @@ const image = new URL("/og-image.png", Astro.site);
     {description && <meta name="description" content={description} />}
     <link rel="canonical" href={url} />
 
-    <!-- Link previews (LinkedIn, Slack, iMessage, …) -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content={url} />
     <meta property="og:title" content={title} />

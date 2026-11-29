@@ -3,8 +3,12 @@ import Button from "./Button.astro";
 ---
 
 <header class="header section">
-  <a class="brand" href="/">Thomas Lamars</a>
-  <Button class="contact" variant="primary" href="/#contact">Contact</Button>
+  <a class="brand" href="/">
+    Thomas Lamars
+  </a>
+  <Button class="contact" variant="primary" href="/#contact">
+    Contact
+  </Button>
 </header>
 
 <style lang="scss">
@@ -18,7 +22,6 @@ import Button from "./Button.astro";
     min-height: 9.6rem;
     padding-block: 2.2rem;
 
-    // Phones scroll straight to the hero buttons and the contact section.
     @include phone-only {
       :global(.contact) {
         display: none;
@@ -27,7 +30,6 @@ import Button from "./Button.astro";
   }
 
   .brand {
-    // Taller tap area (≥44px) without changing the layout.
     padding-block: 1.2rem;
     margin-block: -1.2rem;
     font: 600 1.6rem/1.3 var(--font-body);

@@ -3,7 +3,6 @@ import { defineConfig, fontProviders } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-  // Used for absolute URLs (link-preview image, canonical).
   site: 'https://lamars.io',
   // Pages from the previous lamars.io, so old links and search results keep working.
   redirects: {

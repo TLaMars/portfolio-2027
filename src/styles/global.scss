@@ -2,18 +2,16 @@
 @use "utils" as *;
 
 :root {
-  font-size: 62.5%;
+  font-size: 62.5%; // 1rem = 10px
 
-  // Page gutter: 20px (phone) → 104px (desktop); content caps at 1232px like the desktop frame.
+  // Content caps at 1232px, like the desktop frame.
   --gutter: #{fluid(20, 104)};
   --page-x: max(var(--gutter), (100% - 123.2rem) / 2);
 
   // --font-heading, --font-body, --font-mono come from astro.config.mjs (Fonts API)
 
-  // Typography (Figma homepage frames, 1rem = 10px). Usage: font: var(--text-body);
-  // Fluid sizes scale linearly from the phone frame (390px) to the desktop frame (1440px).
-  // Below 390px the min(…, Nvw) keeps shrinking them with the screen, so the longest word
-  // (LAMARS. / SOMETHING. / PHOTOGRAPHY.) never overflows a narrow phone.
+  // Fluid from the 390px to the 1440px frame. Below 390px min(…, Nvw) keeps shrinking them,
+  // so the longest word (LAMARS. / SOMETHING. / PHOTOGRAPHY.) never overflows a narrow phone.
   --text-hero: 900 clamp(4rem, min(0.234rem + 15.81vw, 16.4vw), 23rem)/0.84 var(--font-heading); // 64 → 230px
   --text-cta: 900 clamp(3rem, min(0.091rem + 11.048vw, 11.2vw), 16rem)/0.86 var(--font-heading); // 44 → 160px
   --text-section: 900 clamp(2.8rem, min(2.217rem + 4.571vw, 10vw), 8.8rem)/0.88 var(--font-heading); // 40 → 88px
@@ -25,8 +23,7 @@
   --text-nav: 500 1.5rem/1 var(--font-body);
   --text-fact: 400 1.3rem/1.5 var(--font-mono);
 
-  // Not part of the font shorthand
-  --text-transform-display: uppercase; // hero, cta, section, project name
+  --text-transform-display: uppercase;
   --letter-spacing-fact: 0.1rem;
 }
 
@@ -89,14 +86,11 @@ h2 {
 h3 {
   font: var(--text-project-name);
 }
-// Shared utilities
 
-// Horizontal page padding for full-bleed blocks (sections, header, footer).
 .section {
   padding-inline: var(--page-x);
 }
 
-// The mint full stop after display headings.
 .accent {
   color: var(--accent);
 }

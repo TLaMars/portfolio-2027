@@ -1,7 +1,5 @@
 @use "sass:math";
 
-// Breakpoints
-
 @mixin phone-only {
   @media (max-width: 749px) {
     @content;
