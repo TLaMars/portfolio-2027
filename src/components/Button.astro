@@ -1,5 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import ArrowRight from "../assets/icons/arrow-right.svg";
 
 type Props = HTMLAttributes<"a"> & {
   variant?: "primary" | "secondary";
@@ -11,19 +12,7 @@ const { variant = "secondary", arrow = false, class: className, ...rest } = Astr
 
 <a class:list={["button", variant, className]} {...rest}>
   <slot />
-  {
-    arrow && (
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-        <path
-          d="M1 8H15M9.167 15L15 8L9.167 1"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-      </svg>
-    )
-  }
+  {arrow && <ArrowRight aria-hidden="true" />}
 </a>
 
 <style>
