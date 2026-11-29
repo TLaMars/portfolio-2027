@@ -10,10 +10,7 @@ const { current } = Astro.props;
 ---
 
 <header class="header section">
-  <a class="brand" href="/">
-    <strong>Thomas Lamars</strong>
-    <span>Frontend developer</span>
-  </a>
+  <a class="brand" href="/">Thomas Lamars</a>
 
   <nav class="nav" aria-label="Main">
     {
@@ -40,18 +37,8 @@ const { current } = Astro.props;
   }
 
   .brand {
-    display: flex;
-    flex-direction: column;
+    font: 600 1.6rem/1.3 var(--font-body);
     text-decoration: none;
-
-    strong {
-      font: 600 1.6rem/1.3 var(--font-body);
-    }
-
-    span {
-      font: 400 1.3rem/1.3 var(--font-body);
-      color: var(--foreground-secondary);
-    }
   }
 
   .nav {
