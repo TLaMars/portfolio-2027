@@ -1,16 +1,20 @@
 ---
 import Button from "../Button.astro";
-import ArrowRight from "../../assets/icons/arrow-right.svg";
+import ArrowDown from "../../assets/icons/arrow-down.svg";
+import Download from "../../assets/icons/download.svg";
 import { links } from "../../data/site";
 ---
 
 <section class="hero section">
-  <h1>Thomas<br /> Lamars<span class="accent">.</span></h1>
+  <h1>Thomas<br /> <span class="last-name">Lamars<span class="accent">.</span></span></h1>
   <div class="facts">
-    <p class="line"><span>Fullstack developer</span> in Alkmaar, NL at Hypersolid</p>
+    <div class="intro">
+      <p class="role"><strong>Fullstack developer</strong> in Alkmaar,&nbsp;NL</p>
+      <p class="pitch">Building web and mobile apps that people enjoy using and teams enjoy shipping.</p>
+    </div>
     <div class="button-row">
-      <Button variant="primary" href="#work" icon={ArrowRight}>View my work</Button>
-      <Button href={links.email}>Email me</Button>
+      <Button variant="primary" href="#work" icon={ArrowDown}>View my work</Button>
+      <Button href={links.cv} download="Thomas-Lamars-CV.pdf" icon={Download}>Download CV</Button>
     </div>
   </div>
 </section>
@@ -25,28 +29,57 @@ import { links } from "../../data/site";
     padding-block: fluid(48, 112) fluid(64, 128);
   }
 
+  // The L has more built-in space on its left than the T above it.
+  .last-name {
+    margin-left: -0.05em;
+  }
+
   .facts {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 2rem;
-    padding-top: 2rem;
+    padding-top: 2.8rem;
     border-top: 1px solid var(--border);
 
     @include phone-only {
       flex-direction: column;
       align-items: flex-start;
+
+      .button-row {
+        column-gap: 1.6rem;
+      }
     }
   }
 
-  .line {
-    font: 400 1.4rem/1.3 var(--font-mono);
-    letter-spacing: var(--letter-spacing-fact);
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
     color: var(--foreground-secondary);
 
-    span {
+    @include tablet-and-larger {
+      flex: 1 1 40rem;
+    }
+  }
+
+  .role {
+    font: 400 2rem/1.4 var(--font-body);
+
+    strong {
+      font-weight: 600;
       color: var(--foreground);
+    }
+  }
+
+  .pitch {
+    max-width: 62rem;
+    font: 400 2rem/1.5 var(--font-body);
+    text-wrap: balance;
+
+    @include phone-only {
+      text-wrap: pretty;
     }
   }
 </style>

@@ -8,7 +8,7 @@
   --gutter: #{fluid(20, 104)};
   --page-x: max(var(--gutter), (100% - 123.2rem) / 2);
 
-  // --font-heading, --font-body, --font-mono come from astro.config.mjs (Fonts API)
+  // --font-heading and --font-body come from astro.config.mjs (Fonts API)
 
   // Fluid from the 390px to the 1440px frame. Below 390px min(…, Nvw) keeps shrinking them,
   // so the longest word (LAMARS. / SOMETHING. / PHOTOGRAPHY.) never overflows a narrow phone.
@@ -19,12 +19,10 @@
   --text-intro: 400 2rem/1.65 var(--font-body);
   --text-body: 400 1.8rem/1.65 var(--font-body);
   --text-body-strong: 600 1.8rem/1.65 var(--font-body);
-  --text-button: 600 1.6rem/1 var(--font-body);
-  --text-nav: 500 1.5rem/1 var(--font-body);
-  --text-fact: 400 1.3rem/1.5 var(--font-mono);
+  --text-button: 600 1.7rem/1 var(--font-body);
+  --text-fact: 400 1.5rem/1.5 var(--font-body);
 
   --text-transform-display: uppercase;
-  --letter-spacing-fact: 0.1rem;
 }
 
 *, *::before, *::after {
@@ -98,5 +96,34 @@ h3 {
 .button-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.2rem;
+  align-items: center;
+  gap: 1.2rem 2.8rem;
+}
+
+// Square outlined box around an icon. The hover style lives here too, so a parent
+// link can switch it on with the .active-on-hover class.
+.icon-box {
+  display: inline-flex;
+  flex: none;
+  justify-content: center;
+  align-items: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  padding: 0;
+  border: 2px solid var(--border);
+  color: var(--foreground);
+  background: none;
+  transition: color 0.15s, background-color 0.15s, border-color 0.15s;
+
+  svg {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+}
+
+.icon-box:is(a, button):hover,
+.active-on-hover:hover .icon-box {
+  border-color: var(--accent);
+  color: var(--background-dark);
+  background-color: var(--accent);
 }

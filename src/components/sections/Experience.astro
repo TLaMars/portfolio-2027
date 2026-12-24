@@ -1,0 +1,24 @@
+---
+import Timeline from "../Timeline.astro";
+import { experience } from "../../data/experience";
+---
+
+<section id="experience" class="experience section">
+  <h2>Experience<span class="accent">.</span></h2>
+  <Timeline items={experience} />
+</section>
+
+<style lang="scss">
+  @use "../../styles/utils" as *;
+
+  .experience {
+    display: flex;
+    flex-direction: column;
+    gap: 4.8rem;
+    padding-top: fluid(80, 136);
+
+    @include phone-only {
+      gap: 3.2rem;
+    }
+  }
+</style>

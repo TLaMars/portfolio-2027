@@ -4,7 +4,6 @@ import { visibleProjectGroups } from "../../data/projects";
 ---
 
 <section id="work" class="work section">
-  <h2>Selected work<span class="accent">.</span></h2>
   {visibleProjectGroups.map((group) => <WorkGroup {...group} />)}
 </section>
 
@@ -14,9 +13,5 @@ import { visibleProjectGroups } from "../../data/projects";
   .work {
     padding-block: fluid(64, 112);
     background-color: var(--background-dark);
-
-    h2 {
-      margin-bottom: 4rem;
-    }
   }
 </style>

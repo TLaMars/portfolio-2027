@@ -2,6 +2,8 @@ export interface Project {
   name: string;
   /** File name in /public/sprites, without extension. */
   sprite: string;
+  /** Empty space left of the drawing, in px at the full 176px width. Phones trim it so the ink lines up with the text. */
+  spriteInset?: number;
   description: string;
   stack: string;
   years: string;
@@ -11,28 +13,26 @@ export interface Project {
 
 export interface ProjectGroup {
   title: string;
-  note: string;
-  direction: "inbound" | "outbound";
   projects: Project[];
 }
 
 export const projectGroups: ProjectGroup[] = [
   {
-    title: "Inbound",
-    note: "Client work at Hypersolid",
-    direction: "inbound",
+    title: "Client work",
     projects: [
       {
-        name: "VFZ App",
+        name: "Vodafone & Ziggo app",
         sprite: "vfz",
+        spriteInset: 34,
         description:
-          "On the platform team of the Vodafone & Ziggo app, used by over a million customers. I automated the release pipeline, lead the team's frontend developers and migrated from React Native CLI to Expo.",
+          "On the platform team of an app used by over a million customers. I automated the release pipeline, lead the team's frontend developers and migrated from React Native CLI to Expo.",
         stack: "React Native / Expo / NestJS / TypeScript",
         years: "2022 - now",
       },
       {
         name: "HyView",
         sprite: "hyv",
+        spriteInset: 17,
         description:
           "One codebase for a white-label streaming platform that runs on web, iOS, Android, Apple TV and Android TV. I worked on accessibility and the monorepo setup.",
         stack: "React Native / Expo / TypeScript",
@@ -41,6 +41,7 @@ export const projectGroups: ProjectGroup[] = [
       {
         name: "FM Group",
         sprite: "fmg",
+        spriteInset: 17,
         description:
           "Frontend developer on five products for a group of flower-industry brands: white-label web and mobile apps, a merchandise app, a marketing site and the component library they share.",
         stack: "React Native / React",
@@ -49,14 +50,13 @@ export const projectGroups: ProjectGroup[] = [
     ],
   },
   {
-    title: "Outbound",
-    note: "My own projects",
-    direction: "outbound",
+    title: "My own projects",
     projects: [
       {
         name: "GitBar",
         url: "https://gitbar.app",
         sprite: "gtb",
+        spriteInset: 17,
         description:
           "My macOS menu-bar app that sorts your pull requests by why they need you: needs work, ready to merge or blocked on you.",
         stack: "macOS / React Native / Swift",
@@ -66,6 +66,7 @@ export const projectGroups: ProjectGroup[] = [
         name: "Wandrd",
         url: "https://wandrd.app",
         sprite: "wnd",
+        spriteInset: 27,
         description:
           "A living 3D globe of every country you've been to. Cross a border and Wandrd adds it by itself, with no sign-up. Free on iOS.",
         stack: "React Native / Expo / Supabase",

@@ -4,23 +4,14 @@ import ArrowUpRight from "../assets/icons/arrow-up-right.svg";
 
 type Props = Project;
 
-const { name, sprite, description, stack, years, url } = Astro.props;
+const { name, sprite, spriteInset = 0, description, stack, years, url } = Astro.props;
 ---
 
-<li class:list={["row", { linked: url }]}>
-  <img class="sprite" src={`/sprites/${sprite}.svg`} width="176" height="120" alt="" loading="lazy" />
+<li class:list={["row", { "linked active-on-hover": url }]}>
+  <img class="sprite" style={`--inset: ${spriteInset}`} src={`/sprites/${sprite}.svg`} width="176" height="120" alt="" loading="lazy" />
   <div class="text">
     <h3>
-      {
-        url ? (
-          <a href={url}>
-            {name}
-            <ArrowUpRight aria-hidden="true" />
-          </a>
-        ) : (
-          name
-        )
-      }
+      {url ? <a href={url}>{name}</a> : name}
     </h3>
     <p>{description}</p>
   </div>
@@ -28,6 +19,7 @@ const { name, sprite, description, stack, years, url } = Astro.props;
     <span class="stack">{stack}</span>
     <span>{years}</span>
   </p>
+  {url && <span class="icon-box"><ArrowUpRight aria-hidden="true" /></span>}
 </li>
 
 <style lang="scss">
@@ -35,26 +27,40 @@ const { name, sprite, description, stack, years, url } = Astro.props;
 
   .row {
     display: grid;
-    grid-template-columns: 17.6rem 1fr 26rem;
+    grid-template-columns: 17.6rem 1fr 26rem 4.4rem;
     align-items: center;
     gap: 1.2rem 2.4rem;
     padding-block: 2.4rem;
     border-bottom: 1px solid var(--border);
 
     @include tablet-only {
-      grid-template-columns: 17.6rem 1fr;
+      grid-template-columns: 17.6rem 1fr 4.4rem;
 
       .meta {
-        grid-column: 2;
+        grid-area: 2 / 2;
+      }
+
+      .icon-box {
+        grid-area: 1 / 3 / span 2;
       }
     }
 
     @include phone-only {
-      grid-template-columns: 1fr;
+      grid-template-columns: 1fr auto;
 
       .sprite {
         width: 9.7rem;
         height: auto;
+        margin-left: calc(var(--inset) * -9.7rem / 176);
+      }
+
+      .text,
+      .meta {
+        grid-column: 1 / -1;
+      }
+
+      .icon-box {
+        grid-area: 1 / 2;
       }
     }
   }
@@ -65,9 +71,6 @@ const { name, sprite, description, stack, years, url } = Astro.props;
     position: relative;
 
     h3 a {
-      display: inline-flex;
-      align-items: center;
-      gap: 1rem;
       text-decoration: none;
       transition: color 0.15s;
 
@@ -76,23 +79,10 @@ const { name, sprite, description, stack, years, url } = Astro.props;
         position: absolute;
         inset: 0;
       }
-
-      :global(svg) {
-        width: 0.6em;
-        height: auto;
-        color: var(--accent);
-        transition: transform 0.15s;
-      }
     }
 
     &:hover h3 a {
       color: var(--accent);
-
-      @media (prefers-reduced-motion: no-preference) {
-        :global(svg) {
-          transform: translate(0.2rem, -0.2rem);
-        }
-      }
     }
   }
 
@@ -112,11 +102,10 @@ const { name, sprite, description, stack, years, url } = Astro.props;
     flex-direction: column;
     gap: 0.2rem;
     font: var(--text-fact);
-    letter-spacing: var(--letter-spacing-fact);
     color: var(--foreground-secondary);
   }
 
   .stack {
-    color: var(--accent-amber);
+    color: var(--foreground);
   }
 </style>

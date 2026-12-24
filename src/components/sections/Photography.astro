@@ -6,44 +6,43 @@ import { links } from "../../data/site";
 ---
 
 <section id="photography" class="photography section">
-  <div class="heading">
-    <h2>Photography<span class="accent">.</span></h2>
-    <a href={links.unsplash}>More on Unsplash <ArrowUpRight aria-hidden="true" /></a>
-  </div>
-  <PhotoGrid photos={photos} />
+  <h2>Photography<span class="accent">.</span></h2>
+  <div class="grid"><PhotoGrid photos={photos} /></div>
+  <a class="more active-on-hover" href={links.unsplash}>
+    More on Unsplash
+    <span class="icon-box"><ArrowUpRight aria-hidden="true" /></span>
+  </a>
 </section>
 
 <style lang="scss">
   @use "../../styles/utils" as *;
 
   .photography {
-    display: flex;
-    flex-direction: column;
+    display: grid;
     gap: 3.6rem;
-    padding-top: fluid(80, 136);
-  }
+    padding-block: fluid(80, 136) fluid(64, 112);
 
-  .heading {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 1.6rem;
+    // The link sits next to the heading, and below the photos where it no longer fits.
+    @include desktop-only {
+      grid-template-columns: 1fr auto;
+      align-items: end;
 
-    a {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.8rem;
-      font: var(--text-nav);
-      color: var(--accent);
-      padding-block: 1.5rem;
-      margin-block: -1.5rem;
-      text-decoration: none;
-      text-underline-offset: 0.3em;
+      .grid {
+        grid-area: 2 / 1 / auto / span 2;
+      }
 
-      &:hover {
-        text-decoration: underline;
+      .more {
+        grid-area: 1 / 2;
       }
     }
+  }
+
+  .more {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.6rem;
+    font: var(--text-button);
+    text-decoration: none;
   }
 </style>

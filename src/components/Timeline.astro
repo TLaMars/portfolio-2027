@@ -1,0 +1,104 @@
+---
+import type { Experience } from "../data/experience";
+
+interface Props {
+  items: Experience[];
+}
+
+const { items } = Astro.props;
+---
+
+<ol class="timeline">
+  {
+    items.map((item) => (
+      <li>
+        <p class="years">{item.years}</p>
+        <h3>{item.title}</h3>
+        <p>{item.place}</p>
+        {item.note && <p class="note">{item.note}</p>}
+      </li>
+    ))
+  }
+</ol>
+
+<style lang="scss">
+  @use "../styles/utils" as *;
+
+  .timeline {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include phone-only {
+      grid-auto-flow: row;
+    }
+  }
+
+  li {
+    position: relative;
+    padding: 3.2rem 2.4rem 0 0;
+    border-top: 2px solid var(--border);
+
+    // The square on the line.
+    &::before {
+      content: "";
+      position: absolute;
+      top: -0.9rem;
+      left: 0;
+      width: 1.6rem;
+      height: 1.6rem;
+      background-color: var(--border);
+    }
+
+    &:first-child::before {
+      background-color: var(--accent);
+    }
+
+    @include phone-only {
+      margin-left: 0.7rem;
+      padding: 0 0 3.2rem 2.4rem;
+      border-top: 0;
+      border-left: 2px solid var(--border);
+
+      &::before {
+        top: 0;
+        left: -0.9rem;
+      }
+
+      &:last-child {
+        padding-bottom: 0;
+        border-color: transparent;
+      }
+    }
+  }
+
+  h3 {
+    font: 600 2rem/1.35 var(--font-body);
+    text-transform: none;
+  }
+
+  p {
+    font: 400 1.6rem/1.5 var(--font-body);
+  }
+
+  .note,
+  .years {
+    color: var(--foreground-secondary);
+  }
+
+  .years {
+    margin-bottom: 0.8rem;
+    font: var(--text-fact);
+
+    @include phone-only {
+      margin-block: -0.2rem 0.2rem;
+    }
+  }
+
+  li:first-child .years {
+    color: var(--accent);
+  }
+</style>

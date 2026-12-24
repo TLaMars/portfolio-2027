@@ -1,0 +1,94 @@
+---
+import Copy from "../assets/icons/copy.svg";
+import Check from "../assets/icons/check.svg";
+
+interface Props {
+  /** Accessible name, for example "Copy email address". */
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+{/* Hidden until the script runs, because it does nothing without JavaScript. */}
+<copy-email hidden>
+  <button class="icon-box" type="button" aria-label={label}>
+    <Copy class="copy" aria-hidden="true" />
+    <Check class="check" aria-hidden="true" />
+  </button>
+  <span class="status" role="status"></span>
+</copy-email>
+
+<script>
+  import { email } from "../data/site";
+
+  class CopyEmail extends HTMLElement {
+    #timer?: ReturnType<typeof setTimeout>;
+
+    connectedCallback() {
+      this.hidden = false;
+      this.querySelector("button")?.addEventListener("click", () => this.#copy());
+    }
+
+    async #copy() {
+      let copied = true;
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch {
+        copied = false;
+      }
+
+      const status = this.querySelector(".status")!;
+      this.toggleAttribute("data-copied", copied);
+      status.textContent = copied ? "Copied" : "Couldn't copy";
+
+      clearTimeout(this.#timer);
+      this.#timer = setTimeout(() => {
+        this.removeAttribute("data-copied");
+        status.textContent = "";
+      }, 2000);
+    }
+  }
+
+  customElements.define("copy-email", CopyEmail);
+</script>
+
+<style>
+  copy-email {
+    position: relative;
+    display: inline-flex;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  .check,
+  [data-copied] .copy {
+    display: none;
+  }
+
+  [data-copied] .check {
+    display: block;
+  }
+
+  .status {
+    position: absolute;
+    bottom: calc(100% + 0.8rem);
+    left: 50%;
+    translate: -50%;
+    padding: 0.6rem 1rem;
+    font: 400 1.4rem/1.3 var(--font-body);
+    white-space: nowrap;
+    color: var(--background-dark);
+    background-color: var(--foreground);
+
+    &:empty {
+      visibility: hidden;
+    }
+  }
+</style>

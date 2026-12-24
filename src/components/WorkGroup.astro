@@ -1,49 +1,28 @@
 ---
 import ProjectRow from "./ProjectRow.astro";
 import type { ProjectGroup } from "../data/projects";
-import ArrowDownRight from "../assets/icons/arrow-down-right.svg";
-import ArrowUpRight from "../assets/icons/arrow-up-right.svg";
 
 type Props = ProjectGroup;
 
-const { title, note, direction, projects } = Astro.props;
-
-const Arrow = direction === "inbound" ? ArrowDownRight : ArrowUpRight;
+const { title, projects } = Astro.props;
 ---
 
 <div class="group">
-  <p class="label">
-    <Arrow aria-hidden="true" />
-    <strong>{title}</strong>
-    <span>{note}</span>
-  </p>
+  <h2>{title}<span class="accent">.</span></h2>
   <ul>
     {projects.map((project) => <ProjectRow {...project} />)}
   </ul>
 </div>
 
-<style>
+<style lang="scss">
+  @use "../styles/utils" as *;
+
   .group + .group {
-    margin-top: 5.6rem;
+    margin-top: fluid(80, 136);
   }
 
-  .label {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem;
-    padding-bottom: 1.4rem;
+  h2 {
+    padding-bottom: 3.6rem;
     border-bottom: 1px solid var(--border);
-    font: 400 1.5rem/1.3 var(--font-body);
-    color: var(--foreground-secondary);
-
-    svg {
-      color: var(--accent);
-    }
-
-    strong {
-      font: var(--text-nav);
-      color: var(--foreground);
-    }
   }
 </style>
