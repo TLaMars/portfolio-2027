@@ -1,3 +1,12 @@
+## Design
+
+This site, Folio and Jot share one base for colours, type, buttons, focus and breakpoints:
+
+- Shared base (lamars.io design system): https://claude.ai/artifact/LeSE5EVdrirX4aZe66mz5V
+- Read it before you change any of these. Change it there first, then in `src/styles/`.
+- After a change to the base, say that Folio and Jot need it too.
+- `src/styles/colors.scss` holds the colours. Never write a colour in a component.
+
 ## Development
 
 When starting the dev server, use background mode:
