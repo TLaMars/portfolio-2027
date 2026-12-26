@@ -11,7 +11,7 @@ const { name, sprite, spriteInset = 0, description, stack, years, url } = Astro.
   <img class="sprite" style={`--inset: ${spriteInset}`} src={`/sprites/${sprite}.svg`} width="176" height="120" alt="" loading="lazy" />
   <div class="text">
     <h3>
-      {url ? <a href={url}>{name}</a> : name}
+      {url ? <a href={url} target="_blank">{name}</a> : name}
     </h3>
     <p>{description}</p>
   </div>

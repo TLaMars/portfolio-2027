@@ -73,6 +73,16 @@ export const projectGroups: ProjectGroup[] = [
         years: "2026",
       },
       {
+        name: "Jot",
+        url: "https://jot.lamars.io",
+        sprite: "jot",
+        spriteInset: 17,
+        description:
+          "Decides what the Vestaboard in my home says. Every minute it picks the message that fits the moment, and a public page shows the board and its last seven days.",
+        stack: "Next.js / Supabase / TypeScript",
+        years: "2026",
+      },
+      {
         name: "Brulo",
         hidden: true,
         sprite: "brl",
