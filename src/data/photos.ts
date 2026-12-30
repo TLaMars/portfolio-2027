@@ -1,7 +1,7 @@
 import type { ImageMetadata } from "astro";
-import fuji from "../assets/photos/fuji.webp";
+import osaka from "../assets/photos/osaka.webp";
+import yosemite from "../assets/photos/yosemite.webp";
 import tokyo from "../assets/photos/tokyo.webp";
-import kyoto from "../assets/photos/kyoto.webp";
 
 export interface Photo {
   src: ImageMetadata;
@@ -11,10 +11,10 @@ export interface Photo {
 
 export const photos: Photo[] = [
   {
-    src: fuji,
-    caption: "Mt. Fuji",
-    alt: "Mount Fuji wrapped in clouds above a forested shoreline, with a small boat on the lake",
+    src: osaka,
+    caption: "Osaka",
+    alt: "Rows of small red and white daruma dolls in a sunlit wooden shelf",
   },
+  { src: yosemite, caption: "Yosemite", alt: "Clouds drifting past El Capitan above a dark forested valley" },
   { src: tokyo, caption: "Tokyo", alt: "Tokyo Tower rising between the curved roofs of a temple" },
-  { src: kyoto, caption: "Kyoto", alt: "Sunlight on rows of vermilion torii gates inscribed with black characters" },
 ];
